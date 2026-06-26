@@ -1,0 +1,24 @@
+{
+  "name": "gh-html-attachment-preview",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Chrome extension to preview HTML attachments in GitHub PR/Issue comments without downloading.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "pnpm typecheck && pnpm test && pnpm build"
+  },
+  "packageManager": "pnpm@10.24.0",
+  "devDependencies": {
+    "@crxjs/vite-plugin": "2.7.0",
+    "@types/chrome": "^0.2.0",
+    "@types/node": "^24.13.2",
+    "typescript": "~5.9.0",
+    "vite": "^8.0.0",
+    "vitest": "^4.1.0"
+  }
+}

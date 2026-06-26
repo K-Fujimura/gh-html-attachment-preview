@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sample diff explanation</title>
+    <style>
+      body { font-family: sans-serif; margin: 24px; }
+      h1 { color: #0969da; }
+      .ok { color: #1a7f37; }
+    </style>
+  </head>
+  <body>
+    <h1>Sample HTML attachment</h1>
+    <p>This file is for manually testing the preview extension.</p>
+
+    <!-- Used to confirm modal APIs are suppressed: this should NOT pop a dialog. -->
+    <script>
+      alert("If you can read the notice below, alert() was correctly suppressed.");
+    </script>
+
+    <!-- Used to confirm inline scripts DO run inside the isolated sandbox. -->
+    <p id="status">Inline script did not run.</p>
+    <script>
+      document.getElementById("status").textContent =
+        "Inline script ran inside the isolated sandbox.";
+      document.getElementById("status").className = "ok";
+    </script>
+
+    <!-- Used to confirm network is blocked: this image should fail to load. -->
+    <p>
+      External image (expected to be blocked by CSP):
+      <img src="https://example.com/should-be-blocked.png" alt="blocked" width="16" />
+    </p>
+  </body>
+</html>
